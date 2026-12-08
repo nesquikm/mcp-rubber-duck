@@ -135,7 +135,7 @@ export class DuckProvider implements IDuckProvider {
       }
       logger.error(`Provider ${this.name} chat error:`, error);
       const errorMessage = error instanceof Error ? error.message : String(error);
-      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`);
+      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`, { cause: error });
     }
   }
 

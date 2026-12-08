@@ -107,6 +107,13 @@ jobs:
         # Version-pinned so the gate itself cannot shift under us.
         run: npx --yes audit-ci@7.1.0 --config audit-ci.json
 
+      - name: 🛡️ Production dependencies audit (blocking)
+        # Backstop for the audit-ci allowlist: `GHSA|root>*` entries cannot tell a
+        # prod dependency apart when it is itself a link in an allowlisted dev
+        # chain (see $added-2026-12-08 in audit-ci.json). This step ignores the
+        # allowlist and fails on ANY advisory reachable from production deps.
+        run: npm audit --omit=dev --audit-level=low
+
   dockerfile-lint:
     name: 🐳 Dockerfile Lint
     runs-on: ubuntu-latest

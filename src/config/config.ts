@@ -12,7 +12,10 @@ import {
 } from './types.js';
 import { logger } from '../utils/logger.js';
 
-dotenv.config();
+// quiet: dotenv >=17 prints an "injected env" banner on every load (stdout in 17,
+// stderr in 18), and DOTENV_DEBUG=true would print debug lines to stdout.
+// Explicit options beat the env vars, so the MCP stdio channel stays clean.
+dotenv.config({ quiet: true, debug: false });
 
 function safeParseInt(value: string): number | undefined {
   const parsed = parseInt(value, 10);
@@ -85,7 +88,9 @@ export class ConfigManager {
       return config;
     } catch (error) {
       logger.error(`Invalid configuration: ${String(error)}`);
-      throw new Error(`Configuration validation failed: ${String(error)}`);
+      throw new Error(`Configuration validation failed: ${String(error)}`, {
+        cause: error,
+      });
     }
   }
 
