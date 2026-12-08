@@ -108,7 +108,7 @@ Config uses Zod schemas in `src/config/types.ts`. When adding config options:
 - **Runtime:** Node.js
 - **Framework:** MCP SDK v2 (`@modelcontextprotocol/server` + `@modelcontextprotocol/client` ~2.4, `@modelcontextprotocol/node` for HTTP; ext-apps 2 for UI views)
 - **Build:** `tsc` + Vite (UI builds)
-- **Testing:** Jest 29 with `ts-jest` (ESM via `--experimental-vm-modules`)
+- **Testing:** Jest 30 with `ts-jest` (ESM via `--experimental-vm-modules`)
 - **Validation:** Zod (types inferred via `z.infer<>`)
 - **LLM Client:** OpenAI SDK (`openai`)
 - **Logging:** Winston
@@ -129,7 +129,7 @@ npm run typecheck && npm run lint && npm test
 
 ## Testing Conventions
 
-- **Framework:** Jest 29 with ts-jest (ESM mode)
+- **Framework:** Jest 30 with ts-jest (ESM mode)
 - **Mocking:** `jest.fn()`, `jest.spyOn()`, manual mocks
 - **File naming:** `*.test.ts` in `tests/` directory
 - **Structure:** `tests/` mirrors `src/` — flat for top-level modules, subdirectories for `guardrails/`, `services/`, `tools/`
