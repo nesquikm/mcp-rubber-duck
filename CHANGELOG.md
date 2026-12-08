@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/nesquikm/mcp-rubber-duck/compare/v2.0.0...v2.0.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **security:** patch cross-spawn, allowlist the unfixable, and make prod audits bite ([849b504](https://github.com/nesquikm/mcp-rubber-duck/commit/849b504e098df09143cbcae965bedb26a6c56921))
+
 # [2.0.0](https://github.com/nesquikm/mcp-rubber-duck/compare/v1.20.15...v2.0.0) (2026-11-28)
 
 
