@@ -42,7 +42,7 @@ export class CLIDuckProvider implements IDuckProvider {
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       logger.error(`CLI provider ${this.name} error:`, error);
-      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`);
+      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`, { cause: error });
     }
   }
 

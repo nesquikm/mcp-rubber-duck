@@ -63,3 +63,5 @@ temp/
 
 # Backup files
 *.backup
+# jest 30 uses watchman when installed
+.watchman-cookie-*

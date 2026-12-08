@@ -183,7 +183,7 @@ export class EnhancedDuckProvider extends DuckProvider {
       }
       logger.error(`Enhanced provider ${this.name} chat error:`, error);
       const errorMessage = error instanceof Error ? error.message : String(error);
-      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`);
+      throw new Error(`Duck ${this.nickname} couldn't respond: ${errorMessage}`, { cause: error });
     }
   }
 
@@ -224,6 +224,10 @@ export class EnhancedDuckProvider extends DuckProvider {
       // Process each tool call
       for (const toolCall of currentToolCalls) {
         try {
+          // openai >=5 types tool calls as function | custom; we only send function tools.
+          if (toolCall.type !== 'function') {
+            throw new Error(`Unsupported tool call type: ${toolCall.type}`);
+          }
           const functionName = toolCall.function.name;
           const args = JSON.parse(toolCall.function.arguments) as Record<string, unknown>;
 

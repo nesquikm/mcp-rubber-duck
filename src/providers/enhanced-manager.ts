@@ -392,7 +392,7 @@ export class EnhancedProviderManager extends ProviderManager {
       }
 
       const errorMessage = error instanceof Error ? error.message : String(error);
-      throw new Error(`Failed to retry with approval: ${errorMessage}`);
+      throw new Error(`Failed to retry with approval: ${errorMessage}`, { cause: error });
     }
   }
 

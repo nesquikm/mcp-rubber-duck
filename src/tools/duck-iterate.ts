@@ -56,8 +56,8 @@ export async function duckIterateTool(
   );
 
   const rounds: IterationRound[] = [];
-  let lastResponse = '';
-  let lastImprovement = '';
+  let lastResponse: string;
+  let lastImprovement: string;
   let converged = false;
 
   if (signal?.aborted) {

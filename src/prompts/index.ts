@@ -58,6 +58,6 @@ export function getPrompt(name: string, args: Record<string, string>): GetPrompt
   } catch (error) {
     // Re-throw with more context
     const errorMessage = error instanceof Error ? error.message : String(error);
-    throw new Error(`Failed to build prompt "${name}": ${errorMessage}`);
+    throw new Error(`Failed to build prompt "${name}": ${errorMessage}`, { cause: error });
   }
 }
