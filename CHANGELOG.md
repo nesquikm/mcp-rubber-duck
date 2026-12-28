@@ -1,3 +1,10 @@
+## [2.0.2](https://github.com/nesquikm/mcp-rubber-duck/compare/v2.0.1...v2.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **security:** bump hono, put npm's bundled promzard on the naughty list ([a9d8394](https://github.com/nesquikm/mcp-rubber-duck/commit/a9d8394adc1a7ff3508eeb11857d0d8b4861c659)), closes [#175](https://github.com/nesquikm/mcp-rubber-duck/issues/175)
+
 ## [2.0.1](https://github.com/nesquikm/mcp-rubber-duck/compare/v2.0.0...v2.0.1) (2026-12-08)
 
 
