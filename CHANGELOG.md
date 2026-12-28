@@ -1,3 +1,10 @@
+## [2.0.3](https://github.com/nesquikm/mcp-rubber-duck/compare/v2.0.2...v2.0.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **docker:** stop making QEMU run npm, it keeps fainting ([498a09c](https://github.com/nesquikm/mcp-rubber-duck/commit/498a09caca4275a0d6c111144dbe7ae54702332d))
+
 ## [2.0.2](https://github.com/nesquikm/mcp-rubber-duck/compare/v2.0.1...v2.0.2) (2026-12-28)
 
 
