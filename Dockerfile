@@ -1,5 +1,9 @@
 # Multi-stage build for optimal size
-FROM node:22-alpine AS builder
+# The builder always runs on the build host's own platform: Node under QEMU can
+# die with "Illegal instruction" in `npm ci` and hang the arm64 build. That is
+# safe only while production dependencies are pure JS (no native addons), since
+# the runtime stage copies node_modules across architectures.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -15,6 +19,9 @@ COPY . .
 
 # Build the application
 RUN npm run build
+
+# Drop dev dependencies here, so no npm/node command runs under QEMU below
+RUN npm prune --omit=dev
 
 # Production stage
 FROM node:22-alpine
@@ -32,18 +39,17 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Copy production node_modules from builder (avoids npm ci issues with QEMU)
+# Copy the already pruned node_modules from builder
 COPY --from=builder /app/node_modules ./node_modules
 
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist
 
-# Remove dev dependencies to reduce image size, then drop the global npm CLI.
+# Drop the global npm CLI.
 # npm is only needed at build time; the runtime starts with `node dist/index.js`,
 # so removing it strips build-tooling CVEs (tar, picomatch, ip-address, …) that
 # Trivy would otherwise flag in /usr/local/lib/node_modules/npm.
-RUN npm prune --production && \
-    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Copy configuration examples
 COPY config/config.example.json ./config/
